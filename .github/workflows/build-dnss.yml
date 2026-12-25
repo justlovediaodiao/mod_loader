@@ -1,0 +1,29 @@
+name: Build dnss
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        run: dotnet publish src/dnss/Dnss.csproj -r win-x64 -o dist/dnss
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dnss-windows-x64
+          path: dist/dnss
+          if-no-files-found: error
