@@ -87,6 +87,8 @@ dnss.exe uninstall
 - Run `install` the first time to register the `dnss` Windows service.
   It synchronizes NRPT rules with the config and starts the service. The
   absolute executable and config paths are stored in the service registration.
+  If you move `dnss.exe` or `config.ini` to another location, run `install`
+  again to update the service registration.
 - `sync` updates the NRPT rules with the current config and restarts the
   service. Run `sync` after every config change.
 - `uninstall` stops and removes the `dnss` service and removes NRPT rules

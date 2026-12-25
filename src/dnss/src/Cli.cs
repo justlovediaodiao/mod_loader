@@ -122,7 +122,15 @@ internal static class Cli
         var binPath = $"\"{exe}\" --service --config \"{configPath}\"";
         if (ServiceExists())
         {
-            Console.WriteLine($"Service '{ServiceName}' already exists; keeping its registration.");
+            StopService();
+            Ps("""
+                $svc = Get-CimInstance Win32_Service -Filter "Name='dnss'"
+                if ($null -eq $svc) { throw "Service 'dnss' not found" }
+                $r = Invoke-CimMethod -InputObject $svc -MethodName Change -Arguments @{ PathName = $env:BIN }
+                if ($r.ReturnValue -ne 0) { throw "failed to update service path ($($r.ReturnValue))" }
+                """, ("BIN", binPath));
+            Console.WriteLine($"Service '{ServiceName}' registration updated.");
+            Console.WriteLine($"  binPath: {binPath}");
         }
         else
         {
